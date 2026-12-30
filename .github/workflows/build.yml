@@ -29,7 +29,8 @@ jobs:
         working-directory: source/TardisMod-1.16
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          mkdir -p build/fg_cache/de/oceanlabs/mcp/mcp_config/1.16.5-20210115.111550
+          ./gradlew build --no-daemon || ./gradlew build --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
