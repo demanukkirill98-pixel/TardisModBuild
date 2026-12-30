@@ -19,6 +19,12 @@ jobs:
           cat TardisMod_Pydroid.zip.part* > TardisMod_Pydroid.zip
           unzip -q TardisMod_Pydroid.zip -d source
 
+      - name: Apply patch
+        working-directory: source/TardisMod-1.16
+        run: |
+          patch -p1 --binary < "$GITHUB_WORKSPACE/sonic-remote-start.patch"
+          test -f src/main/java/net/tardis/mod/sonic/interactions/SonicRemoteStartInteraction.java
+
       - name: Build
         working-directory: source/TardisMod-1.16
         run: |
